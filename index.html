@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExclusiveContent - Conteúdo Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --gray-color: #6c757d;
+            --transition: all 0.3s ease;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #16213e 100%);
+            color: var(--light-color);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(37, 117, 252, 0.5);
+        }
+
+        .main-content {
+            padding: 60px 0;
+            min-height: calc(100vh - 160px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.15) 0%, rgba(37, 117, 252, 0.15) 100%);
+            border-radius: var(--border-radius);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%236a11cb' fill-opacity='0.1' d='M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,165.3C672,181,768,235,864,250.7C960,267,1056,245,1152,224C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #d8d8d8;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.1), rgba(255,255,255,0.01));
+            transform: rotate(-15deg);
+            z-index: -1;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: var(--light-color);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--light-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            text-decoration: none;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .gallery-container {
+            display: none;
+            padding: 30px 0;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .gallery-title {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn {
+            padding: 12px 24px;
+            background: linear-gradient(to right, var(--danger-color), #c82333);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            height: 280px;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .img-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 25px;
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-item:hover .img-overlay {
+            opacity: 1;
+        }
+
+        .img-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .img-date {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .message {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: none;
+        }
+
+        .message-success {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid var(--success-color);
+            color: #b8f0c3;
+        }
+
+        .message-error {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid var(--danger-color);
+            color: #f5b7b7;
+        }
+
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-text {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .premium-badge {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Image Viewer */
+        .image-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .viewer-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .viewer-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: var(--danger-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .viewer-nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .viewer-nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .viewer-caption {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .viewer-nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.7s ease forwards;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--dark-color);
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--secondary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .no-capture {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .no-capture::selection {
+            background: transparent;
+        }
+
+        .no-capture::-moz-selection {
+            background: transparent;
+        }
+
+        .protection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 9998;
+            display: none;
+            pointer-events: none;
+        }
+
+        .protection-watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px),
+                             repeating-linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px);
+            z-index: 9997;
+            pointer-events: none;
+            user-select: none;
+            display: none;
+        }
+        
+        .protection-text {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.05);
+            font-size: 10rem;
+            font-weight: 900;
+            z-index: 9997;
+            pointer-events: none;
+            user-select: none;
+            display: none;
+            transform: rotate(-30deg);
+            text-transform: uppercase;
+        }
+        
+        .viewer-protection {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2001;
+            pointer-events: none;
+        }
+        
+        .login-section {
+            display: block;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="no-capture">
+    <div class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="protection-overlay" id="protection-overlay"></div>
+    <div class="protection-watermark" id="protection-watermark"></div>
+    <div class="protection-text" id="protection-text">EXCLUSIVO</div>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-crown"></i>
+                ExclusiveContent
+            </a>
+            <span class="premium-badge">PREMIUM</span>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="hero">
+            <h1>Conteúdo Exclusivo</h1>
+            <p>Acesse fotos e conteúdos premium através de uma assinatura. Digite a senha fornecida para visualizar o conteúdo exclusivo.</p>
+            
+            <div class="form-container fade-in login-section" id="login-section">
+                <h2 class="form-title">Acesso Restrito</h2>
+                <div id="message" class="message"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="password">Senha de Acesso</label>
+                        <input type="password" id="password" class="form-control" placeholder="Digite a senha" required>
+                    </div>
+                    <button type="submit" class="btn">Acessar Conteúdo Exclusivo</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="gallery-container" id="gallery-container">
+            <div class="gallery-header">
+                <h2 class="gallery-title">Conteúdo Exclusivo</h2>
+                <button class="logout-btn" id="logout-btn">Sair <i class="fas fa-sign-out-alt"></i></button>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- As imagens serão carregadas via JavaScript após o login -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p class="footer-text">&copy; 2023 ExclusiveContent - Conteúdo Premium. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Image Viewer -->
+    <div class="image-viewer" id="image-viewer">
+        <div class="viewer-content">
+            <div class="viewer-close" id="viewer-close">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="viewer-nav">
+                <div class="viewer-nav-btn" id="viewer-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="viewer-nav-btn" id="viewer-next">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <img src="" alt="" class="viewer-img" id="viewer-img">
+            <div class="viewer-caption" id="viewer-caption"></div>
+            <div class="viewer-protection"></div>
+        </div>
+    </div>
+
+    <script>
+        // Simular tempo de carregamento
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.querySelector('.loading').style.opacity = '0';
+                setTimeout(function() {
+                    document.querySelector('.loading').style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Dados da aplicação
+        const APP = {
+            password: '1234', // Senha de acesso
+            isAuthenticated: false,
+            currentImageIndex: 0,
+            images: [
+                {
+                    id: 1,
+                    title: 'Foto Exclusiva 1',
+                    date: '15/08/2023',
+                    url: 'https://raw.githubusercontent.com/Jleandro1000/Depilac/refs/heads/main/flux-kontext-%5Bflux-kontext.app%5D-1751377475689.png'
+                },
+                {
+                    id: 2,
+                    title: 'Foto Exclusiva 2',
+                    date: '10/08/2023',
+                    url: 'https://raw.githubusercontent.com/Jleandro1000/Depilac/refs/heads/main/Screenshot_20250622-174519%7E2.png'
+                },
+                
+            ]
+        };
+
+        // Elementos DOM
+        const loginForm = document.getElementById('login-form');
+        const loginSection = document.getElementById('login-section');
+        const messageDiv = document.getElementById('message');
+        const galleryContainer = document.getElementById('gallery-container');
+        const galleryGrid = document.getElementById('gallery-grid');
+        const logoutBtn = document.getElementById('logout-btn');
+        const protectionOverlay = document.getElementById('protection-overlay');
+        const protectionWatermark = document.getElementById('protection-watermark');
+        const protectionText = document.getElementById('protection-text');
+        const imageViewer = document.getElementById('image-viewer');
+        const viewerImg = document.getElementById('viewer-img');
+        const viewerCaption = document.getElementById('viewer-caption');
+        const viewerClose = document.getElementById('viewer-close');
+        const viewerPrev = document.getElementById('viewer-prev');
+        const viewerNext = document.getElementById('viewer-next');
+
+        // Proteção contra captura de tela
+        function enableProtection() {
+            // Mostrar marca d'água de proteção
+            protectionWatermark.style.display = 'block';
+            protectionText.style.display = 'block';
+            
+            // Desativar menu de contexto (botão direito)
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                showMessage('Menu de contexto desativado para proteção de conteúdo.', 'error');
+            });
+            
+            // Detectar tentativas de print
+            window.addEventListener('beforeprint', function(e) {
+                e.preventDefault();
+                showMessage('Impressão de tela não permitida.', 'error');
+                return false;
+            });
+            
+            // Detectar tecla Print Screen
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'PrintScreen' || (e.ctrlKey && e.key === 'p') || 
+                    (e.ctrlKey && e.shiftKey && (e.key === 'S' || e.key === 's')) || 
+                    (e.metaKey && e.shiftKey && (e.key === 'S' || e.key === '4'))) {
+                    e.preventDefault();
+                    protectionOverlay.style.display = 'block';
+                    setTimeout(function() {
+                        protectionOverlay.style.display = 'none';
+                    }, 1000);
+                    showMessage('Captura de tela bloqueada.', 'error');
+                    return false;
+                }
+            });
+            
+            // Bloquear a funcionalidade de screenshot em dispositivos móveis
+            document.addEventListener('keyup', function(e) {
+                if (e.key === 'PrintScreen') {
+                    e.preventDefault();
+                    protectionOverlay.style.display = 'block';
+                    setTimeout(function() {
+                        protectionOverlay.style.display = 'none';
+                    }, 1000);
+                    showMessage('Captura de tela bloqueada.', 'error');
+                    return false;
+                }
+            });
+            
+            // Proteção adicional para dispositivos móveis
+            document.addEventListener('touchstart', function(e) {
+                // Não fazer nada, apenas adicionar o listener para dificultar screenshots
+            }, { passive: false });
+            
+            // Prevenir download de imagens
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        // Verificar se já está autenticado
+        function checkAuth() {
+            const auth = localStorage.getItem('auth');
+            if (auth === 'true') {
+                APP.isAuthenticated = true;
+                showGallery();
+                enableProtection();
+            }
+        }
+
+        // Mostrar mensagem
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message message-${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            
+            if (password === APP.password) {
+                APP.isAuthenticated = true;
+                localStorage.setItem('auth', 'true');
+                showGallery();
+                enableProtection();
+                showMessage('Acesso concedido! Bem-vindo ao conteúdo exclusivo.', 'success');
+            } else {
+                showMessage('Senha incorreta. Tente novamente.', 'error');
+            }
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            APP.isAuthenticated = false;
+            localStorage.removeItem('auth');
+            galleryContainer.style.display = 'none';
+            loginSection.classList.remove('hidden');
+            loginForm.reset();
+            protectionWatermark.style.display = 'none';
+            protectionText.style.display = 'none';
+            showMessage('Você saiu da sua conta.', 'success');
+        });
+
+        // Mostrar galeria
+        function showGallery() {
+            // Esconder formulário de login
+            loginSection.classList.add('hidden');
+            
+            // Mostrar galeria
+            galleryContainer.style.display = 'block';
+            
+            // Carregar imagens
+            loadImages();
+        }
+
+        // Carregar imagens na galeria
+        function loadImages() {
+            galleryGrid.innerHTML = '';
+            
+            APP.images.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item fade-in';
+                galleryItem.innerHTML = `
+                    <img src="${image.url}" alt="${image.title}" class="gallery-img">
+                    <div class="img-overlay">
+                        <h3 class="img-title">${image.title}</h3>
+                        <p class="img-date">${image.date}</p>
+                    </div>
+                `;
+                
+                // Adicionar evento de clique para abrir o visualizador
+                galleryItem.addEventListener('click', () => {
+                    openImageViewer(index);
+                });
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // Abrir visualizador de imagem
+        function openImageViewer(index) {
+            APP.currentImageIndex = index;
+            const image = APP.images[index];
+            
+            viewerImg.src = image.url;
+            viewerCaption.textContent = `${image.title} - ${image.date}`;
+            
+            imageViewer.style.display = 'flex';
+            
+            // Adicionar proteção extra no visualizador
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fechar visualizador de imagem
+        function closeImageViewer() {
+            imageViewer.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navegar entre imagens no visualizador
+        function navigateImageViewer(direction) {
+            APP.currentImageIndex += direction;
+            
+            // Verificar limites
+            if (APP.currentImageIndex < 0) {
+                APP.currentImageIndex = APP.images.length - 1;
+            } else if (APP.currentImageIndex >= APP.images.length) {
+                APP.currentImageIndex = 0;
+            }
+            
+            const image = APP.images[APP.currentImageIndex];
+            viewerImg.src = image.url;
+            viewerCaption.textContent = `${image.title} - ${image.date}`;
+        }
+
+        // Event listeners para o visualizador de imagem
+        viewerClose.addEventListener('click', closeImageViewer);
+        viewerPrev.addEventListener('click', () => navigateImageViewer(-1));
+        viewerNext.addEventListener('click', () => navigateImageViewer(1));
+
+        // Fechar visualizador ao clicar fora da imagem
+        imageViewer.addEventListener('click', (e) => {
+            if (e.target === imageViewer) {
+                closeImageViewer();
+            }
+        });
+
+        // Navegação por teclado no visualizador
+        document.addEventListener('keydown', (e) => {
+            if (imageViewer.style.display === 'flex') {
+                if (e.key === 'Escape') {
+                    closeImageViewer();
+                } else if (e.key === 'ArrowLeft') {
+                    navigateImageViewer(-1);
+                } else if (e.key === 'ArrowRight') {
+                    navigateImageViewer(1);
+                }
+            }
+        });
+
+        // Inicializar a aplicação
+        checkAuth();
+    </script>
+</body>
+</html>
